@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8" />
+  <title>Martha Reader</title>
+  <style>
+    body { font-family: system-ui,sans-serif; margin:0; }
+    header { background:#111;color:#fff;padding:10px 14px; display:flex; gap:10px; align-items:center; }
+    main { padding:16px; }
+    button { padding:8px 12px; border:none; border-radius:8px; background:#2a2a2a; color:#fff; cursor:pointer; }
+    #status { font-size:12px; opacity:.7; }
+    #text { white-space:pre-wrap; line-height:1.5; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Martha Reader</strong>
+    <button id="btn-read">Læs tekst</button>
+    <span id="status"></span>
+  </header>
+  <main>
+    <div id="text">Indlæser…</div>
+  </main>
+
+  <!-- libs -->
+  <script src="libs/pdf.js"></script>
+  <script>
+    // peg på worker
+    if (window.pdfjsLib) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = chrome.runtime.getURL("libs/pdf.worker.js");
+    }
+  </script>
+  <script src="libs/mammoth.browser.min.js"></script>
+
+  <!-- martha + viewer logic -->
+  <script src="martha.js"></script>
+  <script src="viewer.js"></script>
+</body>
+</html>
